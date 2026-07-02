@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+  <head>
+    <title>sh0rtener decoder/encoder base64</title>
+    <style>
+      .main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .coder-main {
+        border: 1px solid grey;
+        background: white;
+        border-radius: 5px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 10px;
+        margin: 0px 100px;
+      }
+
+      .coder-main-choose {
+        display: flex;
+        flex-direction: row;
+      }
+
+      .coder-main-area {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .coder-main-area textarea {
+        width: 400px;
+        height: 200px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <div class="coder-main">
+        <h1>Encoder/Decoder Base64 Online</h1>
+        <div class="coder-main-choose">
+          <p>
+            <input type="radio" value="encode" name="coder-type" checked />
+            Encode
+          </p>
+          <p><input type="radio" value="decode" name="coder-type" /> Decode</p>
+        </div>
+        <div class="coder-main-area">
+          <label>Source text:</label>
+          <textarea id="source"> </textarea>
+        </div>
+        <div class="coder-main-area">
+          <label>Destination text:</label>
+          <textarea id="destination"> </textarea>
+        </div>
+        <button type="button" onclick="coder()">Submit</button>
+        <hr />
+        <p>
+          Base64 - это специальный метод кодирования информации в 64-разрядный
+          код (6 бит), широко используемый в приложениях электронной почты для
+          кодирования бинарных данных. Весь диапазон закодированных символов
+          укладывается в английский алфавит, цифры и ряд специальных символов.
+          На сайте представлен онлайн генератор и декодер функции base64.
+        </p>
+      </div>
+    </div>
+  </body>
+  <script>
+    function coder() {
+      const selected = document.querySelector(
+        'input[name="coder-type"]:checked',
+      );
+
+      if (selected.value == "encode") {
+        encode();
+      } else {
+        decode();
+      }
+    }
+
+    function encode() {
+      const text = document.getElementById("source").value;
+
+      fetch("/encode?text=" + text)
+        .then((response) => response.json())
+        .then((data) => {
+          document.getElementById("destination").innerText = data.data;
+        })
+        .catch((err) => alert(err));
+    }
+
+    function decode() {
+      const text = document.getElementById("source").value;
+
+      fetch("/decode?text=" + text)
+        .then((response) => response.json())
+        .then((data) => {
+          document.getElementById("destination").innerText = data.data;
+        })
+        .catch((err) => alert(err));
+    }
+  </script>
+</html>
